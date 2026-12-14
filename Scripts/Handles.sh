@@ -89,7 +89,7 @@ for d in ./feeds/luci ./package/feeds/luci ./package/luci-theme-argon; do
 	[ -d "$d" ] || continue
 	find "$d" -type f -name "*.css" | while read -r css_file; do
 		grep -q "Auto injected compact font" "$css_file" && continue
-		printf '\n/* Auto injected compact font */\nhtml { font-size: 13.6px !important; }\n' >> "$css_file"
+		printf '\n/* Auto injected compact font */\nhtml { font-size: 13.6px !important; }\ndiv[style*="grid-template-columns:repeat"]{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))!important}\ndiv[style*="grid-template-columns:repeat"] .ifacebox{width:auto!important;flex-basis:auto!important}\n' >> "$css_file"
 	done
 done
 
