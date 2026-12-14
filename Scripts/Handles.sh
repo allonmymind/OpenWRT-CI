@@ -30,6 +30,10 @@ FIX "gnutls" "$GNUTLS_FILE" sed -i '/package.mk/a CONFIGURE_ARGS += --without-tp
 ARGON_FILE="$PACKAGE_PATH/luci-theme-argon/luci-app-argon-config/root/etc/config/argon"
 FIX "theme-argon" "$ARGON_FILE" sed -i "s/primary '.*'/primary '#31a1a1'/g; s/'0.2'/'0.5'/g; s/'none'/'bing'/g; s/'600'/'normal'/g" "$ARGON_FILE"
 
+#Argon只注册备用，不抢默认主题（默认7dollar）
+ARGON_DEFAULTS="$PACKAGE_PATH/luci-theme-argon/luci-theme-argon/root/etc/uci-defaults/30_luci-theme-argon"
+FIX "theme-argon-defaults" "$ARGON_DEFAULTS" sed -i "/set luci.main.mediaurlbase=\/luci-static\/argon/d" "$ARGON_DEFAULTS"
+
 #修改aurora菜单式样
 AURORA_PATH="$PACKAGE_PATH/luci-app-aurora-config/root/usr/share/aurora"
 FIX "theme-aurora" "$AURORA_PATH" find "$AURORA_PATH" -type f -name '*.template' -exec sed -i \
