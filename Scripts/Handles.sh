@@ -26,9 +26,29 @@ FIX() {
 GNUTLS_FILE="$FEEDS_PATH/packages/libs/gnutls/Makefile"
 FIX "gnutls" "$GNUTLS_FILE" sed -i '/package.mk/a CONFIGURE_ARGS += --without-tpm2' "$GNUTLS_FILE"
 
-#修改argon主题字体和颜色
-ARGON_FILE="$PACKAGE_PATH/luci-theme-argon/luci-app-argon-config/root/etc/config/argon"
-FIX "theme-argon" "$ARGON_FILE" sed -i "s/primary '.*'/primary '#31a1a1'/g; s/'0.2'/'0.5'/g; s/'none'/'bing'/g; s/'600'/'normal'/g" "$ARGON_FILE"
+#Argon青色预设直接写进主题包（不装argon-config设置页，保留#31a1a1外观）
+ARGON_CONFIG_DIR="$PACKAGE_PATH/luci-theme-argon/luci-theme-argon/root/etc/config"
+if [ -d "$PACKAGE_PATH/luci-theme-argon/luci-theme-argon" ]; then
+	mkdir -p "$ARGON_CONFIG_DIR"
+	cat > "$ARGON_CONFIG_DIR/argon" <<'EOF'
+config global
+	option primary '#31a1a1'
+	option dark_primary '#483d8b'
+	option progressbar_font '#2e2b60'
+	option font_weight 'normal'
+	option blur '10'
+	option blur_dark '10'
+	option transparency '0.5'
+	option transparency_dark '0.5'
+	option mode 'normal'
+	option online_wallpaper 'bing'
+EOF
+	echo "theme-argon-preset has been fixed!"
+fi
+
+#去掉LuCI自带插件菜单（无界面扩展插件，空页面）
+LUCI_SYSTEM_MENU="$FEEDS_PATH/luci/modules/luci-mod-system/root/usr/share/luci/menu.d/luci-mod-system.json"
+FIX "luci-plugins-menu" "$LUCI_SYSTEM_MENU" sed -i '/"admin\/system\/plugins": {/,/^\t},$/d' "$LUCI_SYSTEM_MENU"
 
 #Argon只注册备用，不抢默认主题（默认7dollar）
 ARGON_DEFAULTS="$PACKAGE_PATH/luci-theme-argon/luci-theme-argon/root/etc/uci-defaults/30_luci-theme-argon"
