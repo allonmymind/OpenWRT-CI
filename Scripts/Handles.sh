@@ -58,6 +58,12 @@ FIX "theme-argon-defaults" "$ARGON_DEFAULTS" sed -i "/set luci.main.mediaurlbase
 DOLLAR_MAKEFILE="$PACKAGE_PATH/luci-theme-7dollar/Makefile"
 FIX "theme-7dollar-utmin" "$DOLLAR_MAKEFILE" sed -i '/^LUCI_MINIFY_JS:=0/a LUCI_MINIFY_UT:=0' "$DOLLAR_MAKEFILE"
 
+#菜单位置整理：磁盘管理器服务->NAS，UPnP服务->网络
+DISK_MENU="$PACKAGE_PATH/luci-app-mini-diskmanager/root/usr/share/luci/menu.d/luci-app-mini-diskmanager.json"
+FIX "menu-diskmanager-nas" "$DISK_MENU" sed -i 's|admin/services/mini-diskmanager|admin/nas/mini-diskmanager|g' "$DISK_MENU"
+UPNP_MENU="$FEEDS_PATH/luci/applications/luci-app-upnp/root/usr/share/luci/menu.d/luci-app-upnp.json"
+FIX "menu-upnp-network" "$UPNP_MENU" sed -i 's|admin/services/upnp|admin/network/upnp|g' "$UPNP_MENU"
+
 #修改aurora菜单式样
 AURORA_PATH="$PACKAGE_PATH/luci-app-aurora-config/root/usr/share/aurora"
 FIX "theme-aurora" "$AURORA_PATH" find "$AURORA_PATH" -type f -name '*.template' -exec sed -i \
