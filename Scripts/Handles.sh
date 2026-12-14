@@ -83,3 +83,7 @@ for d in ./feeds/luci ./package/feeds/luci ./package/luci-theme-argon; do
 		printf '\n/* Auto injected compact font */\nhtml { font-size: 13.6px !important; }\n' >> "$css_file"
 	done
 done
+
+#默认开启BBR拥塞控制
+mkdir -p ./package/base-files/files/etc/sysctl.d
+echo "net.ipv4.tcp_congestion_control=bbr" > ./package/base-files/files/etc/sysctl.d/99-bbr.conf
