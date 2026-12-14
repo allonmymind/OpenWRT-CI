@@ -67,6 +67,13 @@ UNISHARE_CTRL="$PACKAGE_PATH/luci-app-unishare/luasrc/controller/unishare.lua"
 FIX "menu-unishare-services" "$UNISHARE_CTRL" sed -i 's|"admin", "nas", "unishare"|"admin", "services", "unishare"|g' "$UNISHARE_CTRL"
 WIFIROAM_MENU="$PACKAGE_PATH/luci-app-wifiroam/root/usr/share/luci/menu.d/luci-app-wifiroam.json"
 FIX "menu-wifiroam-network" "$WIFIROAM_MENU" sed -i 's|admin/mesh|admin/network/mesh|g' "$WIFIROAM_MENU"
+#wifiroam安全修复：禁用WAN侧配对放行、默认关闭、补iw/tc依赖
+WIFIROAMD="$PACKAGE_PATH/wifiroam/files/wifiroamd.uc"
+FIX "wifiroam-no-wan-pair" "$WIFIROAMD" sed -i 's/let want = state.cfg.role == "unconfigured" && has_wan;/let want = false;/' "$WIFIROAMD"
+WIFIROAM_CFG="$PACKAGE_PATH/wifiroam/files/wifiroam.config"
+FIX "wifiroam-default-off" "$WIFIROAM_CFG" sed -i "2s/option enabled '1'/option enabled '0'/" "$WIFIROAM_CFG"
+WIFIROAM_MK="$PACKAGE_PATH/wifiroam/Makefile"
+FIX "wifiroam-deps" "$WIFIROAM_MK" sed -i 's/+ucode-mod-digest/+ucode-mod-digest +iw +tc-tiny/' "$WIFIROAM_MK"
 
 #修改aurora菜单式样
 AURORA_PATH="$PACKAGE_PATH/luci-app-aurora-config/root/usr/share/aurora"
