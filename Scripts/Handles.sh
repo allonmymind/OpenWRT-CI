@@ -65,6 +65,8 @@ UPNP_MENU="$FEEDS_PATH/luci/applications/luci-app-upnp/root/usr/share/luci/menu.
 FIX "menu-upnp-network" "$UPNP_MENU" sed -i 's|admin/services/upnp|admin/network/upnp|g' "$UPNP_MENU"
 UNISHARE_CTRL="$PACKAGE_PATH/luci-app-unishare/luasrc/controller/unishare.lua"
 FIX "menu-unishare-services" "$UNISHARE_CTRL" sed -i 's|"admin", "nas", "unishare"|"admin", "services", "unishare"|g' "$UNISHARE_CTRL"
+WIFIROAM_MENU="$PACKAGE_PATH/luci-app-wifiroam/root/usr/share/luci/menu.d/luci-app-wifiroam.json"
+FIX "menu-wifiroam-network" "$WIFIROAM_MENU" sed -i 's|admin/mesh|admin/network/mesh|g' "$WIFIROAM_MENU"
 
 #修改aurora菜单式样
 AURORA_PATH="$PACKAGE_PATH/luci-app-aurora-config/root/usr/share/aurora"
