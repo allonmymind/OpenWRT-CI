@@ -5,3 +5,7 @@ UPDATE_PACKAGE "homebox" "allonmymind/homebox-repo" "main" "pkg" "luci-app-homeb
 #磁盘管理器和分区扩容（仓库名与包目录同名，不能用UPDATE_PACKAGE的pkg模式，会自删）
 git clone --depth=1 --single-branch --branch main https://github.com/4IceG/luci-app-mini-diskmanager.git ./package/mini-diskmanager-tmp && mv ./package/mini-diskmanager-tmp/luci-app-mini-diskmanager ./package/ && rm -rf ./package/mini-diskmanager-tmp
 git clone --depth=1 --single-branch --branch main https://github.com/sirpdboy/luci-app-partexp.git ./package/partexp-tmp && mv ./package/partexp-tmp/luci-app-partexp ./package/ && rm -rf ./package/partexp-tmp
+
+#UniShare文件共享（linkease nas-packages + nas-packages-luci）
+git clone --depth=1 --single-branch --branch master https://github.com/linkease/nas-packages.git ./package/nas-packages-tmp && mv ./package/nas-packages-tmp/network/services/unishare ./package/nas-packages-tmp/network/services/webdav2 ./package/ && rm -rf ./package/nas-packages-tmp
+git clone --depth=1 --single-branch --branch main https://github.com/linkease/nas-packages-luci.git ./package/nas-luci-tmp && mv ./package/nas-luci-tmp/luci/luci-app-unishare ./package/ && rm -rf ./package/nas-luci-tmp
