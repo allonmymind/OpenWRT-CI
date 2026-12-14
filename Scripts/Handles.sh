@@ -61,7 +61,7 @@ FIX "theme-7dollar-utmin" "$DOLLAR_MAKEFILE" sed -i '/^LUCI_MINIFY_JS:=0/a LUCI_
 #菜单位置整理：磁盘管理器服务->系统，UPnP服务->网络，UniShare NAS->服务
 DISK_MENU="$PACKAGE_PATH/luci-app-mini-diskmanager/root/usr/share/luci/menu.d/luci-app-mini-diskmanager.json"
 FIX "menu-diskmanager-system" "$DISK_MENU" sed -i 's|admin/services/mini-diskmanager|admin/system/mini-diskmanager|g' "$DISK_MENU"
-UPNP_MENU="$FEEDS_PATH/luci/applications/luci-app-upnp/root/usr/share/luci/menu.d/luci-app-upnp.json"
+UPNP_MENU="$PACKAGE_PATH/luci-app-upnp/root/usr/share/luci/menu.d/luci-app-upnp.json"
 FIX "menu-upnp-network" "$UPNP_MENU" sed -i 's|admin/services/upnp|admin/network/upnp|g' "$UPNP_MENU"
 UNISHARE_CTRL="$PACKAGE_PATH/luci-app-unishare/luasrc/controller/unishare.lua"
 FIX "menu-unishare-services" "$UNISHARE_CTRL" sed -i 's|"admin", "nas", "unishare"|"admin", "services", "unishare"|g' "$UNISHARE_CTRL"
