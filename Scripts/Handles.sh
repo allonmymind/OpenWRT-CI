@@ -66,6 +66,8 @@ FIX "menu-upnp-network" "$UPNP_MENU" sed -i 's|admin/services/upnp|admin/network
 UNISHARE_CTRL="$PACKAGE_PATH/luci-app-unishare/luasrc/controller/unishare.lua"
 FIX "menu-unishare-services" "$UNISHARE_CTRL" sed -i 's|"admin", "nas", "unishare"|"admin", "services", "unishare"|g' "$UNISHARE_CTRL"
 FIX "menu-unishare-title" "$UNISHARE_CTRL" sed -i 's|_("UniShare")|_("文件共享")|g' "$UNISHARE_CTRL"
+DDNSTO_CTRL="$PACKAGE_PATH/luci-app-ddnsto/luasrc/controller/ddnsto.lua"
+FIX "menu-ddnsto-title" "$DDNSTO_CTRL" sed -i 's|_("DDNSTO 远程控制")|_("DDNSTO")|' "$DDNSTO_CTRL"
 #HOMEPROXY_MENU="$PACKAGE_PATH/luci-app-homeproxy/root/usr/share/luci/menu.d/luci-app-homeproxy.json"
 #FIX "menu-homeproxy-title" "$HOMEPROXY_MENU" sed -i 's/"title": "HomeProxy"/"title": "Homeproxy"/' "$HOMEPROXY_MENU"
 HOMEBOX_CTRL="$PACKAGE_PATH/luci-app-homebox/luasrc/controller/homebox.lua"
