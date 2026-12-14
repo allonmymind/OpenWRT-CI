@@ -17,6 +17,8 @@ ROUTER_TOOL="./package/emortal/luci-app-router-tool/root/etc/config/router-tool"
 for file in "$ROUTER_TOOL" "$WIFI_UC"; do
 	[ -f "$file" ] && sed -i "s/ssid '.*'/ssid '$WRT_SSID'/g; s/key '.*'/key '$WRT_WORD'/g" "$file"
 done
+#main分支mac80211.uc兜底写死OWRT/12345678，旧sed格式匹配不上，单独替换
+[ -f "$WIFI_UC" ] && sed -i "s/|| 'OWRT'/|| '$WRT_SSID'/g; s/|| '12345678'/|| '$WRT_WORD'/g" "$WIFI_UC"
 
 CFG_FILE="./package/base-files/files/bin/config_generate"
 #修改默认IP地址
