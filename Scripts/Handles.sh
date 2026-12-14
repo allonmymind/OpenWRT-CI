@@ -67,6 +67,8 @@ UNISHARE_CTRL="$PACKAGE_PATH/luci-app-unishare/luasrc/controller/unishare.lua"
 FIX "menu-unishare-services" "$UNISHARE_CTRL" sed -i 's|"admin", "nas", "unishare"|"admin", "services", "unishare"|g' "$UNISHARE_CTRL"
 WIFIROAM_MENU="$PACKAGE_PATH/luci-app-wifiroam/root/usr/share/luci/menu.d/luci-app-wifiroam.json"
 FIX "menu-wifiroam-network" "$WIFIROAM_MENU" sed -i 's|admin/mesh|admin/network/mesh|g' "$WIFIROAM_MENU"
+DOLLAR_MENU="$PACKAGE_PATH/luci-theme-7dollar/root/usr/share/luci/menu.d/luci-theme-7dollar.json"
+FIX "menu-7dollar-appearance-zh" "$DOLLAR_MENU" sed -i 's/"title": "Appearance"/"title": "外观与首页"/' "$DOLLAR_MENU"
 #wifiroam安全修复：禁用WAN侧配对放行、默认关闭、补iw/tc依赖
 WIFIROAMD="$PACKAGE_PATH/wifiroam/files/wifiroamd.uc"
 FIX "wifiroam-no-wan-pair" "$WIFIROAMD" sed -i 's/let want = state.cfg.role == "unconfigured" && has_wan;/let want = false;/' "$WIFIROAMD"
