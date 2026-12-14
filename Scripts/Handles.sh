@@ -84,6 +84,3 @@ for d in ./feeds/luci ./package/feeds/luci ./package/luci-theme-argon; do
 	done
 done
 
-#默认开启BBR拥塞控制
-mkdir -p ./package/base-files/files/etc/sysctl.d
-echo "net.ipv4.tcp_congestion_control=bbr" > ./package/base-files/files/etc/sysctl.d/99-bbr.conf
