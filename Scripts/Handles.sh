@@ -65,6 +65,7 @@ UPNP_MENU="$PACKAGE_PATH/luci-app-upnp/root/usr/share/luci/menu.d/luci-app-upnp.
 FIX "menu-upnp-network" "$UPNP_MENU" sed -i 's|admin/services/upnp|admin/network/upnp|g' "$UPNP_MENU"
 UNISHARE_CTRL="$PACKAGE_PATH/luci-app-unishare/luasrc/controller/unishare.lua"
 FIX "menu-unishare-services" "$UNISHARE_CTRL" sed -i 's|"admin", "nas", "unishare"|"admin", "services", "unishare"|g' "$UNISHARE_CTRL"
+FIX "menu-unishare-title" "$UNISHARE_CTRL" sed -i 's|_("UniShare")|_("文件共享")|g' "$UNISHARE_CTRL"
 WIFIROAM_MENU="$PACKAGE_PATH/luci-app-wifiroam/root/usr/share/luci/menu.d/luci-app-wifiroam.json"
 FIX "menu-wifiroam-network" "$WIFIROAM_MENU" sed -i 's|admin/mesh|admin/network/mesh|g' "$WIFIROAM_MENU"
 DOLLAR_MENU="$PACKAGE_PATH/luci-theme-7dollar/root/usr/share/luci/menu.d/luci-theme-7dollar.json"
