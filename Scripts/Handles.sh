@@ -54,9 +54,12 @@ FIX "luci-plugins-menu" "$LUCI_SYSTEM_MENU" sed -i '/"admin\/system\/plugins": {
 #ARGON_DEFAULTS="$PACKAGE_PATH/luci-theme-argon/luci-theme-argon/root/etc/uci-defaults/30_luci-theme-argon"
 #FIX "theme-argon-defaults" "$ARGON_DEFAULTS" sed -i "/set luci.main.mediaurlbase=\/luci-static\/argon/d" "$ARGON_DEFAULTS"
 
-#ttyd 1.7.7配libwebsockets 5.1的libuv事件循环会起来就退，关掉LIBUV走poll
-LWS_MAKEFILE="$FEEDS_PATH/packages/libs/libwebsockets/Makefile"
-FIX "libwebsockets-no-libuv" "$LWS_MAKEFILE" sed -i 's/-DLWS_WITH_LIBUV=ON/-DLWS_WITH_LIBUV=OFF/' "$LWS_MAKEFILE"
+#ttyd 1.7.7配libwebsockets 5.1会起来就退，确保feed带run-libuv-loop补丁，缺了就补下载
+TTYD_PATCH_DIR="$FEEDS_PATH/packages/utils/ttyd/patches"
+if [ -d "$FEEDS_PATH/packages/utils/ttyd" ] && [ ! -f "$TTYD_PATCH_DIR/110-run-libuv-loop-directly.patch" ]; then
+	mkdir -p "$TTYD_PATCH_DIR"
+	curl -fsSL -o "$TTYD_PATCH_DIR/110-run-libuv-loop-directly.patch" https://raw.githubusercontent.com/immortalwrt/packages/master/utils/ttyd/patches/110-run-libuv-loop-directly.patch && echo "ttyd-libuv-patch has been fixed!"
+fi
 
 #7dollar模板import自家luci.7dollar模块，ucode预编译解析不到路径，关闭UT预编译
 DOLLAR_MAKEFILE="$PACKAGE_PATH/luci-theme-7dollar/Makefile"
