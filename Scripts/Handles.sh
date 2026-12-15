@@ -54,6 +54,10 @@ FIX "luci-plugins-menu" "$LUCI_SYSTEM_MENU" sed -i '/"admin\/system\/plugins": {
 #ARGON_DEFAULTS="$PACKAGE_PATH/luci-theme-argon/luci-theme-argon/root/etc/uci-defaults/30_luci-theme-argon"
 #FIX "theme-argon-defaults" "$ARGON_DEFAULTS" sed -i "/set luci.main.mediaurlbase=\/luci-static\/argon/d" "$ARGON_DEFAULTS"
 
+#ttyd 1.7.7配libwebsockets 5.1的libuv事件循环会起来就退，关掉LIBUV走poll
+LWS_MAKEFILE="$FEEDS_PATH/packages/libs/libwebsockets/Makefile"
+FIX "libwebsockets-no-libuv" "$LWS_MAKEFILE" sed -i 's/-DLWS_WITH_LIBUV=ON/-DLWS_WITH_LIBUV=OFF/' "$LWS_MAKEFILE"
+
 #7dollar模板import自家luci.7dollar模块，ucode预编译解析不到路径，关闭UT预编译
 DOLLAR_MAKEFILE="$PACKAGE_PATH/luci-theme-7dollar/Makefile"
 FIX "theme-7dollar-utmin" "$DOLLAR_MAKEFILE" sed -i '/^LUCI_MINIFY_JS:=0/a LUCI_MINIFY_UT:=0' "$DOLLAR_MAKEFILE"
