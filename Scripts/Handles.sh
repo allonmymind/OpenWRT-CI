@@ -91,6 +91,8 @@ DOLLAR_APPS="$PACKAGE_PATH/luci-theme-7dollar/htdocs/luci-static/resources/view/
 FIX "7dollar-apps-system-cat" "$DOLLAR_APPS" sed -i "s/const CAT = { services:/const CAT = { system: T('系统', 'System'), network: T('网络', 'Network'), services:/" "$DOLLAR_APPS"
 DOLLAR_COMMON="$PACKAGE_PATH/luci-theme-7dollar/htdocs/luci-static/resources/7dollar/common.js"
 FIX "7dollar-system-plugins" "$DOLLAR_COMMON" sed -i "s|'admin/system/leds', 'admin/status/syslog'|'admin/system/leds', 'admin/system/ttyd', 'admin/system/mini-diskmanager', 'admin/system/partexp', 'admin/status/syslog'|" "$DOLLAR_COMMON"
+FIX "7dollar-system-order" "$DOLLAR_COMMON" sed -i "s|pages: \[ 'admin/system/system', 'admin/system/appearance', 'admin/status/overview', 'admin/status/logs',|pages: [ 'admin/system/system', 'admin/system/appearance', 'admin/status/overview', 'admin/status/logs', 'admin/status/realtime', 'admin/status/processes',|" "$DOLLAR_COMMON"
+FIX "7dollar-system-order2" "$DOLLAR_COMMON" sed -i "s|'admin/system/package-manager', 'admin/system/opkg', 'admin/system/flash', 'admin/system/reboot' \],|'admin/system/package-manager', 'admin/system/opkg', 'admin/system/flash', 'admin/system/crontab', 'admin/system/startup', 'admin/system/mounts', 'admin/system/mini-diskmanager', 'admin/system/partexp', 'admin/system/ttyd', 'admin/system/leds', 'admin/system/reboot' ],|" "$DOLLAR_COMMON"
 #wifiroam安全修复：禁用WAN侧配对放行、默认关闭、补iw/tc依赖
 WIFIROAMD="$PACKAGE_PATH/wifiroam/files/wifiroamd.uc"
 FIX "wifiroam-no-wan-pair" "$WIFIROAMD" sed -i 's/let want = state.cfg.role == "unconfigured" && has_wan;/let want = false;/' "$WIFIROAMD"
