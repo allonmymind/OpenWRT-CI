@@ -88,7 +88,7 @@ DOLLAR_MENU="$PACKAGE_PATH/luci-theme-7dollar/root/usr/share/luci/menu.d/luci-th
 FIX "menu-7dollar-appearance-zh" "$DOLLAR_MENU" sed -i 's/"title": "Appearance"/"title": "外观与首页"/' "$DOLLAR_MENU"
 FIX "menu-7dollar-appearance-only" "$DOLLAR_MENU" sed -i '/admin\/system\/appearance/,/^}/ s|"acl": \[ "luci-theme-7dollar" \]|"acl": [ "luci-theme-7dollar" ], "uci": {"luci": {"main": {"mediaurlbase": "/luci-static/7dollar"}}}|' "$DOLLAR_MENU"
 DOLLAR_APPS="$PACKAGE_PATH/luci-theme-7dollar/htdocs/luci-static/resources/view/7dollar/apps.js"
-FIX "7dollar-apps-system-cat" "$DOLLAR_APPS" sed -i "s/const CAT = { services:/const CAT = { system: T('系统', 'System'), services:/" "$DOLLAR_APPS"
+FIX "7dollar-apps-system-cat" "$DOLLAR_APPS" sed -i "s/const CAT = { services:/const CAT = { system: T('系统', 'System'), network: T('网络', 'Network'), services:/" "$DOLLAR_APPS"
 #wifiroam安全修复：禁用WAN侧配对放行、默认关闭、补iw/tc依赖
 WIFIROAMD="$PACKAGE_PATH/wifiroam/files/wifiroamd.uc"
 FIX "wifiroam-no-wan-pair" "$WIFIROAMD" sed -i 's/let want = state.cfg.role == "unconfigured" && has_wan;/let want = false;/' "$WIFIROAMD"
